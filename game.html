@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civilbarie</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+ @keyframes glitch {
+    0% { text-shadow: 2px 2px #444, -2px -2px #111; }
+    25% { text-shadow: -2px -2px #333, 2px 2px #222; }
+    50% { text-shadow: 2px -2px #555, -2px 2px #000; }
+    75% { text-shadow: -2px 2px #222, 2px -2px #111; }
+    100% { text-shadow: 2px 2px #000, -2px -2px #333; }
+}
+
+h1, h2 {
+    animation: glitch 0.3s infinite alternate;
+}
+
+/.character img {
+    width: 100px;
+    height: 150px;
+    object-fit: cover;
+    transition: transform 0.2s ease-in-out, filter 0.3s;
+    filter: grayscale(100%) brightness(80%);
+}
+
+.character img:hover {
+    transform: scale(1.2);
+    filter: grayscale(0%) drop-shadow(0px 0px 15px rgba(50, 50, 50, 1));
+}
+
+/* Fondo con transición más suave */
+body {
+    transition: background 1s ease-in-out;
+}
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+            background: black;
+            font-family: 'Press Start 2P', cursive;
+            color: white;
+            text-align: center;
+            transition: background 0.5s ease-in-out;
+        }
+        .container {
+            display: none;
+        }
+        h1 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-family: 'Press Start 2P', cursive;
+        }
+      .btn {
+    background: white;
+    color: black;
+    font-size: 15px;
+    padding: 10px 20px;
+    border: 3px solid white;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out, background 0.3s;
+    font-family: 'Press Start 2P', cursive;
+}
+
+.btn:hover {
+    background: gray;
+    color: white;
+    transform: scale(1.1);
+}
+        .characters {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+        .character {
+            cursor: pointer;
+        }
+        .character img {
+            width: 100px;
+            height: 150px;
+            object-fit: cover;
+            transition: transform 0.2s ease-in-out;
+        }
+        .character img:hover {
+            transform: scale(1.1);
+        }
+        .hidden {
+            display: none;
+        }
+        /* Nuevo: Estilo para mostrar el personaje seleccionado */
+        #chosen-character {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+        #chosen-character img {
+            width: 200px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="characters-container">
+        <h2>Elige tu personaje</h2>
+        <div class="characters" id="character-list">
+            <div class="character">
+                <img src="https://cdn.glitch.global/729b77c5-98af-46b7-a3c1-0c1f152b3e68/WhatsApp_Image_2025-03-05_at_8.03.49_PM-removebg-preview%20(1).png?v=174122370576" 
+                     alt="Relatos salvajes"
+                     data-bg="https://cdn.glitch.global/729b77c5-98af-46b7-a3c1-0c1f152b3e68/f2422a004dcfcee8a755dd1e74092dc9%20(2)%20(1).jpg?v=1741236018360"
+                     onclick="selectCharacter(this, 'Relatos salvajes', this.dataset.bg)">
+            </div>
+            <div class="character">
+                <img src="https://cdn.glitch.global/729b77c5-98af-46b7-a3c1-0c1f152b3e68/e2d2f32c9728f0f9c492da8f382bfdbe-removebg-preview-removebg-preview.png?v=1741235436499" 
+                     alt="Amores perros"
+                     data-bg="https://cdn.glitch.global/729b77c5-98af-46b7-a3c1-0c1f152b3e68/32LPTLSUIVBNXOD3RHUOE5KWR4%20(1).jpg?v=1741234961282"
+                     onclick="selectCharacter(this, 'Amores perros', this.dataset.bg)">
+            </div>
+            <div class="character">
+                <img src="https://cdn.glitch.global/729b77c5-98af-46b7-a3c1-0c1f152b3e68/Untitled_Project-removebg-preview.png?v=1741235793081" 
+                     alt="Los colores de la montaña"
+                     data-bg="https://cdn.glitch.global/729b77c5-98af-46b7-a3c1-0c1f152b3e68/f6db2bb6cbd80a5ee33afd6fc304f913.jpg?v=1741233960708"
+                     onclick="selectCharacter(this, 'Los colores de la montaña', this.dataset.bg)">
+            </div>
+        </div>
+        <p id="selection">Selecciona un personaje</p>
+    </div>
+
+    <!-- Nuevo: Aquí se mostrará el personaje elegido -->
+    <div id="chosen-character">
+        <h1>Has elegido a:</h1>
+        <img id="chosen-img" src="" alt="">
+        <h2 id="chosen-name"></h2>
+        <div class="buttons">
+            <button id="continue-btn" class="btn" onclick="continueToStats()">Continuar</button>
+            <button id="back-btn" class="btn" onclick="goBack()">Volver</button>
+        </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById('characters-container').style.display = 'block';
+
+    const characters = document.querySelectorAll('.character img');
+
+    characters.forEach(character => {
+        character.addEventListener('mouseover', function() {
+            document.body.style.backgroundImage = `url('${character.dataset.bg}')`;
+            document.body.style.backgroundSize = 'cover';
+            document.body.style.backgroundPosition = 'center';
+            document.body.style.backgroundRepeat = 'no-repeat';
+            document.body.style.backgroundAttachment = 'fixed';
+            document.getElementById('selection').textContent = character.alt;
+        });
+    });
+
+    // Si hay una selección guardada, mantener el fondo
+    const savedBackground = localStorage.getItem('selectedBackground');
+    if (savedBackground) {
+        document.body.style.backgroundImage = `url('${savedBackground}')`;
+    }
+});
+
+function selectCharacter(element, name, bgImage) {
+    // Mantener el fondo de la imagen seleccionada
+    document.body.style.backgroundImage = `url('${bgImage}')`;
+
+    // Ocultar la selección de personajes
+    document.getElementById('characters-container').style.display = 'none';
+
+    // Mostrar la pantalla del personaje elegido
+    let chosenCharacterDiv = document.getElementById('chosen-character');
+    chosenCharacterDiv.style.display = 'flex';
+
+    // Mostrar la imagen y el nombre del personaje
+    document.getElementById('chosen-img').src = element.src;
+    document.getElementById('chosen-name').textContent = name;
+
+    // Mostrar los botones
+    document.getElementById('continue-btn').style.display = 'inline-block';
+    document.getElementById('back-btn').style.display = 'inline-block';
+
+    // Guardar selección en localStorage para persistencia
+    localStorage.setItem('selectedCharacter', name);
+    localStorage.setItem('selectedBackground', bgImage);
+}
+
+
+
+
+        function continueToStats() {
+            const characterName = localStorage.getItem('selectedCharacter');
+            if (characterName) {
+                window.location.href = `stats.html?character=${encodeURIComponent(characterName)}`;
+            }
+        }
+
+      function goBack() {
+    // Restaurar el fondo del personaje anterior (si existía)
+    const savedBackground = localStorage.getItem('selectedBackground');
+    if (savedBackground) {
+        document.body.style.backgroundImage = `url('${savedBackground}')`;
+    } else {
+        document.body.style.backgroundImage = 'none';
+        document.body.style.backgroundColor = 'black';
+    }
+
+    // Mostrar la selección de personajes de nuevo
+    document.getElementById('characters-container').style.display = 'block';
+
+    // Ocultar la pantalla del personaje elegido
+    document.getElementById('chosen-character').style.display = 'none';
+}
+
+    </script>
+</body>
+</html>
+

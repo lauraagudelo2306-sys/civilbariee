@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            color: white;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Video de fondo */
+        .background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        /* Contenedor del diálogo */
+        .dialogue-box {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            max-width: 600px;
+            background: rgba(0, 0, 0, 0.9); /* Más negro */
+            border: 4px solid white;
+            padding: 20px;
+            box-shadow: 4px 4px 0px white;
+        }
+
+        .character-name {
+            font-size: 14px;
+            color: yellow;
+            margin-bottom: 10px;
+        }
+
+        .dialogue-text {
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 50px;
+        }
+
+        /* Mensaje "Press Enter to continue" */
+        #continue-text {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 16px;
+            font-family: 'Press Start 2P', cursive;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+
+   <video class="background-video" autoplay loop muted>
+       <source src="https://cdn.glitch.global/ec6504bd-7c2a-43f7-8372-fc16d0ddcf21/IMAGEN%20ARCHIVO%20escena%203.mp4?v=1741284524897" type="video/mp4">
+       Tu navegador no soporta videos.
+   </video>
+   <audio id="backgroundAudio" autoplay>
+    <source src="https://cdn.glitch.global/ec6504bd-7c2a-43f7-8372-fc16d0ddcf21/Narra3.wav?v=1741890568741" type="audio/wav">
+    Tu navegador no soporta audio.
+</audio>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        let audio = document.getElementById("backgroundAudio");
+
+        audio.play().catch(error => {
+            console.log("El navegador bloqueó la reproducción automática. Esperando interacción...");
+            document.addEventListener("click", function() {
+                audio.play();
+            }, { once: true });
+        });
+    });
+</script>
+
+
+    <!-- Cuadro de diálogo -->
+    <div class="dialogue-box" id="dialogue-box">
+        <div class="character-name" id="character-name">NPC:</div>
+        <div class="dialogue-text" id="dialogue-text"></div>
+        <button class="next-btn" onclick="nextDialogue()">▶</button>
+    </div>
+
+    <!-- Mensaje oculto -->
+    <p id="continue-text" class="hidden">Press Enter to continue</p>
+
+    <script>
+        // Lista de diálogos
+        const dialogues = [
+            { name: "Narrador", text: "Estas nuevas comunidades, intervenidas por mano europea, no tuvieron más remedio que convertirse en civilización." },
+            { name: "Narrador", text: "¡Aleluya! El hombre europeo blanco nos sacó de la sequía civilizatoria." },
+            { name: "Narrador", text: "Libertad, orden y progreso." },
+            { name: "Narrador", text: "Pero… ¿es realmente posible erradicar por completo el caos y alcanzar el status quo predilecto?" }
+         
+        ];
+
+        let index = 0;
+        let dialogueText = document.getElementById("dialogue-text");
+        let characterName = document.getElementById("character-name");
+
+        function typeWriter(text, i = 0) {
+            if (i < text.length) {
+                dialogueText.innerHTML += text.charAt(i);
+                setTimeout(() => typeWriter(text, i + 1), 40);
+            }
+        }
+
+        function nextDialogue() {
+            if (index < dialogues.length) {
+                dialogueText.innerHTML = "";
+                characterName.textContent = dialogues[index].name + ":";
+                typeWriter(dialogues[index].text);
+                index++;
+            } else {
+                document.getElementById("dialogue-box").style.display = "none"; // Ocultar cuadro
+                showContinueText(); // Mostrar mensaje "Press Enter"
+            }
+        }
+
+        // Iniciar primer diálogo al cargar
+        nextDialogue();
+      
+        function showContinueText() {
+            let continueText = document.getElementById('continue-text');
+            continueText.classList.remove('hidden');
+            setTimeout(() => {
+                continueText.style.opacity = "1";
+            }, 100);
+        }
+
+        // Detectar cuando se presiona Enter para ir a historia2.html
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                window.location.href = 'cambio.html';
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            color: white;
+            overflow: hidden;
+            text-align: center;
+            background-color: black;
+        }
+
+        /* Video de fondo */
+        .background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            transition: opacity 1s ease-in-out;
+        }
+
+        /* Contenedor del diálogo */
+        .dialogue-box {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            max-width: 600px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 4px solid white;
+            padding: 20px;
+            box-shadow: 4px 4px 0px white;
+        }
+
+        .character-name {
+            font-size: 14px;
+            color: yellow;
+            margin-bottom: 10px;
+        }
+
+        .dialogue-text {
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 50px;
+        }
+
+
+    /* Ajustes del título "CIVILBARIE" */
+    #title-screen {
+        display: none;
+        position: absolute;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 50px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 4px 4px 0px black;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+    }
+
+    /* Ajuste del contenedor de la pregunta */
+    .question-container {
+        display: none;
+        position: absolute;
+        top: 60%; /* Movido más abajo */
+        left: 50%;
+        transform: translate(-50%, -50%);
+    
+        }
+
+        .question {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: white;
+            color: black;
+            font-size: 14px;
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        .btn:hover {
+            background: black;
+            color: white;
+        }
+
+        /* Mensaje de error */
+        .error-message {
+            display: none;
+            font-size: 16px;
+            color: red;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Video de fondo -->
+    <video class="background-video" id="background-video" autoplay loop muted>
+        <source src="https://cdn.glitch.global/729b77c5-98af-46b7-a3c1-0c1f152b3e68/89d74ac7481595d1430d9efbb0ba67f3.mp4?v=1741242539116" type="video/mp4">
+        Tu navegador no soporta videos.
+    </video>
+
+   <audio id="backgroundAudio" autoplay>
+    <source src="https://cdn.glitch.global/ec6504bd-7c2a-43f7-8372-fc16d0ddcf21/Narra9.wav?v=1741890662367" type="audio/wav">
+    Tu navegador no soporta audio.
+</audio>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        let audio = document.getElementById("backgroundAudio");
+
+        audio.play().catch(error => {
+            console.log("El navegador bloqueó la reproducción automática. Esperando interacción...");
+            document.addEventListener("click", function() {
+                audio.play();
+            }, { once: true });
+        });
+    });
+</script>
+
+    <!-- Cuadro de diálogo -->
+    <div class="dialogue-box" id="dialogue-box">
+        <div class="character-name" id="character-name">NPC:</div>
+        <div class="dialogue-text" id="dialogue-text"></div>
+        <button class="next-btn" onclick="nextDialogue()">▶</button>
+    </div>
+
+    <!-- Título Final -->
+    <div id="title-screen">CIVILBARIE</div>
+
+    <!-- Pregunta de inicio -->
+    <div class="question-container" id="question-container">
+        <p class="question">¿Seguro que quieres continuar?</p>
+        <button class="btn" onclick="playGame(true)">SÍ</button>
+        <button class="btn" onclick="playGame(false)">NO</button>
+        <p class="error-message" id="error-message">ERROR</p>
+    </div>
+
+    <script>
+        // Lista de diálogos
+        const dialogues = [
+            { name: "Narrador", text: "Violencia es a convivencia como anarquía a gobierno y caos a orden." },
+            { name: "Narrador", text: "Siempre juntas, la civilización deja de existir y la barbarie desaparece…" },
+            { name: "Narrador", text: "…abriendo paso a la verdadera esencia de toda sociedad latinoamericana." }
+        ];
+
+        let index = 0;
+        let dialogueText = document.getElementById("dialogue-text");
+        let characterName = document.getElementById("character-name");
+        let titleScreen = document.getElementById("title-screen");
+        let backgroundVideo = document.getElementById("background-video");
+
+        function typeWriter(text, i = 0) {
+            if (i < text.length) {
+                dialogueText.innerHTML += text.charAt(i);
+                setTimeout(() => typeWriter(text, i + 1), 40);
+            }
+        }
+
+        function nextDialogue() {
+            if (index < dialogues.length) {
+                dialogueText.innerHTML = "";
+                characterName.textContent = dialogues[index].name + ":";
+                typeWriter(dialogues[index].text);
+                index++;
+            } else {
+                document.getElementById("dialogue-box").style.display = "none"; // Ocultar cuadro de diálogo
+                showTitleScreen(); // Mostrar título final
+            }
+        }
+
+        // Iniciar primer diálogo al cargar
+        nextDialogue();
+
+        function showTitleScreen() {
+            titleScreen.style.display = "block";
+            setTimeout(() => {
+                titleScreen.style.opacity = "1";
+            }, 100);
+
+            // Después de 2 segundos, desaparecer el video y mostrar la pregunta
+            setTimeout(() => {
+                backgroundVideo.style.opacity = "0"; // Desvanecer el video
+                setTimeout(() => {
+                    backgroundVideo.style.display = "none"; // Ocultar completamente el video
+                    document.getElementById("question-container").style.display = "block"; // Mostrar la pregunta
+                }, 1000);
+            }, 2000);
+        }
+
+        // Función para manejar la respuesta del jugador
+        function playGame(choice) {
+            if (choice) {
+                window.location.href = 'historia9vid.html'; // Redirige si elige "SÍ"
+            } else {
+                document.getElementById("error-message").style.display = "block"; // Muestra "ERROR"
+            }
+        }
+    </script>
+
+</body>
+</html>

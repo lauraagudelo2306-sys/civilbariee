@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambiar de Personaje</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            color: white;
+            background: black;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .message {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            background: white;
+            color: black;
+            font-size: 16px;
+            padding: 10px 20px;
+            border: 2px solid white;
+            cursor: pointer;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        .btn:hover {
+            background: black;
+            color: white;
+        }
+
+        #error-message {
+            display: none;
+            color: red;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="message">¿Te gustaría cambiar de personaje?</div>
+    
+    <div class="button-container">
+        <button class="btn" onclick="showError()">Sí</button>
+        <button class="btn" onclick="returnToGame()">No</button>
+    </div>
+
+    <div id="error-message">Lo lamentamos, no tenemos presupuesto para cambiar tu experiencia de personaje :/</div>
+
+    <script>
+        function showError() {
+            document.getElementById("error-message").style.display = "block";
+        }
+
+        function returnToGame() {
+            window.location.href = "historia5.html"; // Redirige a la siguiente parte del juego
+        }
+    </script>
+
+</body>
+</html>
